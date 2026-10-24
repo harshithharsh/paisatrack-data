@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict Zp74aaKucaGh97rgOEbVMWadhuSKclCPxDYlALbekse8YtfMKvVYak6a6lEIBSj
+\restrict wiqFc688c6Ei7OllV9vyyg3NByIGYqrobAxVDIIxsqr8njhd3ZvzWDpnAmcyaWt
 
 -- Dumped from database version 16.15 (Homebrew)
 -- Dumped by pg_dump version 16.15 (Homebrew)
@@ -105,6 +105,47 @@ CREATE SEQUENCE public.holdings_id_seq
 --
 
 ALTER SEQUENCE public.holdings_id_seq OWNED BY public.holdings.id;
+
+
+--
+-- Name: manual_investments; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.manual_investments (
+    id integer NOT NULL,
+    name text NOT NULL,
+    asset_type text NOT NULL,
+    quantity numeric,
+    invested_amount numeric,
+    current_value numeric NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT manual_investments_asset_type_check CHECK (((length(asset_type) >= 1) AND (length(asset_type) <= 60))),
+    CONSTRAINT manual_investments_current_value_check CHECK ((current_value >= (0)::numeric)),
+    CONSTRAINT manual_investments_invested_amount_check CHECK (((invested_amount IS NULL) OR (invested_amount >= (0)::numeric))),
+    CONSTRAINT manual_investments_name_check CHECK (((length(name) >= 1) AND (length(name) <= 120))),
+    CONSTRAINT manual_investments_quantity_check CHECK (((quantity IS NULL) OR (quantity >= (0)::numeric)))
+);
+
+
+--
+-- Name: manual_investments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.manual_investments_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: manual_investments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.manual_investments_id_seq OWNED BY public.manual_investments.id;
 
 
 --
@@ -240,6 +281,13 @@ ALTER TABLE ONLY public.holdings ALTER COLUMN id SET DEFAULT nextval('public.hol
 
 
 --
+-- Name: manual_investments id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.manual_investments ALTER COLUMN id SET DEFAULT nextval('public.manual_investments_id_seq'::regclass);
+
+
+--
 -- Name: portfolio_snapshots id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -269,7 +317,7 @@ COPY public.goals (id, name, target_amount, target_date, asset_types, created_at
 6	BMW M340i	8000000	2030-10-31	{}	2026-10-24 11:04:45.490804+05:30	2026-10-24 11:04:45.490804+05:30	261016.43	2026-10-24	\N	\N	t	[{"key": "b13c36b6e8cb", "name": "HDFC ELSS - Tax Saver Fund -Direct Plan - Growth Option", "assetType": "Mutual Funds"}]
 7	Trip to Switzerland	550000	2029-12-31	{}	2026-10-24 11:10:22.049215+05:30	2026-10-24 11:10:22.049215+05:30	59301.04	2026-10-24	\N	\N	t	[{"key": "3b09841a754c", "name": "Embassy Office Parks REIT", "assetType": "Indian Stocks"}, {"key": "486e1da5a019", "name": "Tata Motors Ltd", "assetType": "Indian Stocks"}, {"key": "12d56a70a31f", "name": "Tata Motors Passenger Vehicles Ltd", "assetType": "Indian Stocks"}]
 8	Dream home	7500000	2030-12-31	{Gold}	2026-10-24 11:12:45.730218+05:30	2026-10-24 11:13:28.663667+05:30	1214499.3	2026-10-24	\N	\N	t	[{"key": "5d02751d232c", "name": "ICICI Prudential Aggressive Hybrid Fund Direct Plan Growth", "assetType": "Mutual Funds"}, {"key": "835aed94e76c", "name": "HDFC Gold ETF Fund of Fund Direct Plan-Growth", "assetType": "Mutual Funds"}]
-9	Retirement	200000000	2067-10-24	{EPF,PPF,NPS}	2026-10-24 11:34:30.844356+05:30	2026-10-24 11:37:38.860591+05:30	350734.54	2026-10-24	\N	\N	t	[]
+9	Retirement	200000000	2067-10-24	{EPF,PPF,NPS,"Real Estate"}	2026-10-24 11:34:30.844356+05:30	2026-10-24 12:11:13.687947+05:30	80350734.54	2026-10-24	\N	\N	t	[]
 \.
 
 
@@ -589,6 +637,14 @@ COPY public.holdings (id, snapshot_id, holding_key, asset_name, asset_type, symb
 
 
 --
+-- Data for Name: manual_investments; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.manual_investments (id, name, asset_type, quantity, invested_amount, current_value, created_at, updated_at) FROM stdin;
+\.
+
+
+--
 -- Data for Name: portfolio_snapshots; Type: TABLE DATA; Schema: public; Owner: -
 --
 
@@ -717,6 +773,13 @@ SELECT pg_catalog.setval('public.holdings_id_seq', 307, true);
 
 
 --
+-- Name: manual_investments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
+--
+
+SELECT pg_catalog.setval('public.manual_investments_id_seq', 1, true);
+
+
+--
 -- Name: portfolio_snapshots_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
@@ -751,6 +814,14 @@ ALTER TABLE ONLY public.goals
 
 ALTER TABLE ONLY public.holdings
     ADD CONSTRAINT holdings_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: manual_investments manual_investments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.manual_investments
+    ADD CONSTRAINT manual_investments_pkey PRIMARY KEY (id);
 
 
 --
@@ -828,5 +899,5 @@ ALTER TABLE ONLY public.raw_payloads
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Zp74aaKucaGh97rgOEbVMWadhuSKclCPxDYlALbekse8YtfMKvVYak6a6lEIBSj
+\unrestrict wiqFc688c6Ei7OllV9vyyg3NByIGYqrobAxVDIIxsqr8njhd3ZvzWDpnAmcyaWt
 
