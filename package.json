@@ -1,0 +1,8 @@
+{
+  "name": "paisatrack-data",
+  "private": true,
+  "scripts": {
+    "dump": "pg_dump --no-owner --no-privileges --exclude-table-data=oauth_secrets finance_dashboard > paisatrack.sql",
+    "restore": "createdb finance_dashboard && psql -d finance_dashboard -f paisatrack.sql"
+  }
+}
